@@ -78,8 +78,8 @@ const EmailCard = memo(({ email }: { email: TempEmail }) => {
           disabled={isOpening}
           className={`shrink-0 px-3 py-1.5 rounded-lg flex items-center gap-1 text-xs font-medium transition-all ${
             isOpening
-              ? 'bg-green-50 text-green-600'
-              : 'bg-blue-600 text-white hover:bg-blue-700'
+              ? 'bg-green-500/20 backdrop-blur-sm text-green-600 border border-green-400/30'
+              : 'bg-blue-500/90 backdrop-blur-sm text-white hover:bg-blue-600/90 shadow-lg shadow-blue-500/25 border border-blue-400/30'
           }`}
         >
           <Icon name="open" className="w-3.5 h-3.5" />
@@ -127,15 +127,15 @@ export default function TempEmailCollection() {
     <div className="min-h-screen relative">
       <RandomBackground />
       <div className="max-w-2xl mx-auto relative z-10">
-        <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-sm border-b border-gray-200">
+        <header className="sticky top-0 z-40 glass-header">
           <div className="flex items-center justify-between h-14 px-4">
             <h1 className="text-base font-semibold text-gray-900">
               临时邮箱大全
             </h1>
 
             <div className="flex items-center gap-2">
-              <div className="flex items-center gap-1.5 px-2 py-1 rounded-md bg-green-50 border border-green-200">
-                <div className="w-1.5 h-1.5 rounded-full bg-green-500" />
+              <div className="flex items-center gap-1.5 px-2 py-1 rounded-md bg-green-500/20 backdrop-blur-sm border border-green-400/30">
+                <div className="w-1.5 h-1.5 rounded-full bg-green-500 shadow-sm shadow-green-500/50" />
                 <span className="text-xs font-medium text-green-700 font-mono">
                   {ipInfo.ip}
                 </span>
@@ -143,7 +143,7 @@ export default function TempEmailCollection() {
 
               <button
                 onClick={() => { haptic(15); setShowNavigationMenu(true); }}
-                className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                className="p-2 hover:bg-white/50 rounded-lg transition-colors"
               >
                 <Icon name="menu" className="w-5 h-5 text-gray-600" />
               </button>
@@ -161,7 +161,7 @@ export default function TempEmailCollection() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="搜索临时邮箱..."
-              className="w-full pl-9 pr-9 py-2.5 bg-white border border-gray-300 rounded-xl text-sm text-gray-900 placeholder-gray-500 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all caret-blue-600 outline-none"
+              className="w-full pl-9 pr-9 py-2.5 bg-white/70 backdrop-blur-xl border border-white/40 rounded-xl text-sm text-gray-900 placeholder-gray-600 focus:ring-2 focus:ring-blue-500/50 focus:border-blue-400/50 focus:bg-white/80 transition-all caret-blue-600 outline-none shadow-lg shadow-black/5"
             />
             {searchQuery && (
               <button
@@ -175,7 +175,7 @@ export default function TempEmailCollection() {
 
           <div className="card rounded-xl p-4">
             <div className="flex items-start gap-3">
-              <div className="p-2 rounded-lg bg-blue-50 shrink-0">
+              <div className="p-2 rounded-lg bg-blue-500/15 backdrop-blur-sm shrink-0">
                 <Icon name="info" className="w-4 h-4 text-blue-600" />
               </div>
               <div className="flex-1">

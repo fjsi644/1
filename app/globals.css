@@ -20,20 +20,31 @@
 }
 
 @layer utilities {
+  /* 毛玻璃卡片样式 */
   .card {
-    @apply bg-white border border-gray-200 shadow-sm;
+    @apply bg-white/70 backdrop-blur-xl border border-white/40 shadow-lg shadow-black/5;
+    -webkit-backdrop-filter: blur(20px);
   }
 
   .card-hover {
-    @apply hover:border-gray-300 hover:shadow-md active:scale-[0.99] transition-all duration-150;
+    @apply hover:bg-white/80 hover:border-white/50 hover:shadow-xl hover:shadow-black/10 active:scale-[0.99] transition-all duration-200;
   }
 
+  /* 毛玻璃按钮样式 */
   .btn-primary {
-    @apply bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg shadow-sm active:scale-[0.98] transition-all duration-100;
+    @apply bg-blue-500/90 hover:bg-blue-600/90 backdrop-blur-sm text-white font-medium rounded-lg shadow-lg shadow-blue-500/25 active:scale-[0.98] transition-all duration-100;
+    -webkit-backdrop-filter: blur(8px);
   }
 
   .btn-secondary {
-    @apply bg-white hover:bg-gray-50 text-gray-900 font-medium rounded-lg border border-gray-300 active:scale-[0.98] transition-all duration-100;
+    @apply bg-white/70 hover:bg-white/80 backdrop-blur-xl text-gray-900 font-medium rounded-lg border border-white/40 shadow-lg shadow-black/5 active:scale-[0.98] transition-all duration-100;
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  /* 毛玻璃头部样式 */
+  .glass-header {
+    @apply bg-white/70 backdrop-blur-xl border-b border-white/40 shadow-lg shadow-black/5;
+    -webkit-backdrop-filter: blur(20px);
   }
 
   .hide-scrollbar {

@@ -74,11 +74,11 @@ export const FreeNoticeModal = memo(() => {
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
       <div
-        className="absolute inset-0 bg-black/40"
+        className="absolute inset-0 bg-black/50 backdrop-blur-sm"
         onClick={handleClose}
       />
 
-      <div className="relative w-full max-w-sm bg-white rounded-2xl overflow-hidden shadow-xl max-h-[85vh] flex flex-col animate-[slideUp_0.2s_ease-out]">
+      <div className="relative w-full max-w-sm bg-white/90 backdrop-blur-xl rounded-2xl overflow-hidden shadow-2xl shadow-black/20 max-h-[85vh] flex flex-col animate-[slideUp_0.2s_ease-out] border border-white/50">
         <div className="p-6 pt-8 space-y-6 overflow-y-auto flex-1 hide-scrollbar">
           <div className="flex justify-center">
             <div className="w-16 h-16 text-5xl flex items-center justify-center">
@@ -95,9 +95,9 @@ export const FreeNoticeModal = memo(() => {
             </p>
           </div>
 
-          <div className="space-y-3 bg-gray-50 rounded-xl p-4">
+          <div className="space-y-3 bg-white/60 backdrop-blur-sm rounded-xl p-4 border border-white/40">
             <div className="flex items-start gap-3">
-              <div className="bg-green-100 p-2 rounded-lg shrink-0">
+              <div className="bg-green-500/20 backdrop-blur-sm p-2 rounded-lg shrink-0">
                 <Icon name="check" className="w-5 h-5 text-green-600" />
               </div>
               <div className="flex-1">
@@ -110,10 +110,10 @@ export const FreeNoticeModal = memo(() => {
               </div>
             </div>
 
-            <div className="h-px bg-gray-200" />
+            <div className="h-px bg-white/40" />
 
             <div className="flex items-start gap-3">
-              <div className="bg-blue-100 p-2 rounded-lg shrink-0">
+              <div className="bg-blue-500/20 backdrop-blur-sm p-2 rounded-lg shrink-0">
                 <Icon name="gift" className="w-5 h-5 text-blue-600" />
               </div>
               <div className="flex-1">
@@ -130,7 +130,7 @@ export const FreeNoticeModal = memo(() => {
           <div className="space-y-2.5 pb-safe">
             <button
               onClick={handleClose}
-              className="w-full py-3 bg-blue-600 hover:bg-blue-700 rounded-xl text-white font-semibold text-base shadow-sm active:scale-[0.98] transition-all"
+              className="w-full py-3 bg-blue-500/90 hover:bg-blue-600/90 backdrop-blur-sm rounded-xl text-white font-semibold text-base shadow-lg shadow-blue-500/25 active:scale-[0.98] transition-all"
             >
               开始使用
             </button>
@@ -140,14 +140,14 @@ export const FreeNoticeModal = memo(() => {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => haptic(15)}
-              className="block w-full py-3 text-blue-600 text-sm font-medium text-center hover:bg-blue-50 rounded-xl transition-colors"
+              className="block w-full py-3 text-blue-600 text-sm font-medium text-center hover:bg-blue-500/10 backdrop-blur-sm rounded-xl transition-colors"
             >
               加入交流群 @fang180
             </a>
 
             <button
               onClick={handleDontShowAgain}
-              className="w-full py-3 text-gray-500 text-sm font-medium hover:bg-gray-50 rounded-xl transition-colors"
+              className="w-full py-3 text-gray-600 text-sm font-medium hover:bg-white/60 backdrop-blur-sm rounded-xl transition-colors"
             >
               不再提示
             </button>

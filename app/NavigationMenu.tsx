@@ -71,17 +71,17 @@ const Sidebar = memo(({ isOpen, onClose, title, children }: SidebarProps) => {
   return (
     <div className="fixed inset-0 z-50 flex">
       <div
-        className="absolute inset-0 bg-black/20"
+        className="absolute inset-0 bg-black/50 backdrop-blur-sm"
         onClick={handleClose}
         style={{ touchAction: 'none' }}
       />
 
-      <div className="relative w-[85vw] max-w-sm h-full bg-white flex flex-col shadow-xl">
-        <div className="px-4 py-3 border-b border-gray-200 flex items-center justify-between">
+      <div className="relative w-[85vw] max-w-sm h-full bg-white/90 backdrop-blur-xl flex flex-col shadow-2xl shadow-black/20 border-r border-white/50">
+        <div className="px-4 py-3 border-b border-white/40 flex items-center justify-between bg-white/50 backdrop-blur-sm">
           <h3 className="text-base font-semibold text-gray-900">{title}</h3>
           <button
             onClick={handleClose}
-            className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+            className="p-2 hover:bg-white/70 rounded-lg transition-colors"
           >
             <Icon name="close" className="w-5 h-5 text-gray-600" />
           </button>
@@ -119,7 +119,7 @@ const NavItem = memo(({ item, onClick }: NavItemProps) => {
         className="block w-full card rounded-xl p-4 card-hover"
       >
         <div className="flex items-center gap-3">
-          <div className="p-2 rounded-lg bg-blue-50 flex-shrink-0">
+          <div className="p-2 rounded-lg bg-blue-500/15 backdrop-blur-sm flex-shrink-0">
             <Icon name={item.icon} className="w-5 h-5 text-blue-600" />
           </div>
 
@@ -143,7 +143,7 @@ const NavItem = memo(({ item, onClick }: NavItemProps) => {
       className="block w-full card rounded-xl p-4 card-hover"
     >
       <div className="flex items-center gap-3">
-        <div className="p-2 rounded-lg bg-blue-50 flex-shrink-0">
+        <div className="p-2 rounded-lg bg-blue-500/15 backdrop-blur-sm flex-shrink-0">
           <Icon name={item.icon} className="w-5 h-5 text-blue-600" />
         </div>
 

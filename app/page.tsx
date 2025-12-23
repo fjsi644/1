@@ -53,15 +53,15 @@ const InfoRow = memo(({ label, value, onCopy, isCopied }: {
 }) => (
   <button
     onClick={onCopy}
-    className={`group flex items-center justify-between py-3 px-4 transition-colors duration-200 touch-manipulation w-full ${
-      isCopied ? 'bg-green-50' : 'hover:bg-gray-50 active:bg-gray-100'
+    className={`group flex items-center justify-between py-3 px-4 transition-all duration-200 touch-manipulation w-full ${
+      isCopied ? 'bg-green-500/10 backdrop-blur-sm' : 'hover:bg-white/50 active:bg-white/60'
     }`}
   >
-    <span className="text-sm font-medium text-gray-500">
+    <span className="text-sm font-medium text-gray-700">
       {label}
     </span>
     <div className="flex items-center gap-2 flex-shrink-0 relative" style={{ minWidth: '120px', height: '24px' }}>
-      <span 
+      <span
         className="absolute right-0 text-sm font-medium text-gray-900 whitespace-nowrap"
         style={{
           opacity: isCopied ? 0 : 1,
@@ -72,8 +72,8 @@ const InfoRow = memo(({ label, value, onCopy, isCopied }: {
       >
         {value || '---'}
       </span>
-      
-      <div 
+
+      <div
         className="absolute right-0 flex items-center gap-1.5 whitespace-nowrap"
         style={{
           opacity: isCopied ? 1 : 0,
@@ -120,15 +120,15 @@ const BottomSheet = memo(({
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center sm:justify-center">
       <div
-        className="absolute inset-0 bg-black/40"
+        className="absolute inset-0 bg-black/50 backdrop-blur-sm"
         onClick={onClose}
       />
-      <div className="relative w-full sm:max-w-md bg-white sm:rounded-xl max-h-[85vh] flex flex-col shadow-xl overflow-hidden animate-[slideUp_0.2s_ease-out]">
-        <div className="p-4 border-b border-gray-200 flex items-center justify-between">
+      <div className="relative w-full sm:max-w-md bg-white/90 backdrop-blur-xl sm:rounded-xl max-h-[85vh] flex flex-col shadow-2xl shadow-black/20 overflow-hidden animate-[slideUp_0.2s_ease-out] border border-white/50">
+        <div className="p-4 border-b border-white/40 flex items-center justify-between bg-white/50 backdrop-blur-sm">
           <h3 className="text-base font-semibold text-gray-900">{title}</h3>
           <button
             onClick={onClose}
-            className="p-1 hover:bg-gray-100 rounded-lg transition-colors"
+            className="p-1 hover:bg-white/70 rounded-lg transition-colors"
           >
             <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M6 18L18 6M6 6l12 12" />
@@ -151,10 +151,10 @@ const ListItem = memo(({ label, isSelected, onClick }: {
 }) => (
   <button
     onClick={onClick}
-    className={`w-full flex items-center justify-between px-4 py-3 text-sm font-medium transition-colors duration-200 touch-manipulation ${
+    className={`w-full flex items-center justify-between px-4 py-3 text-sm font-medium transition-all duration-200 touch-manipulation ${
       isSelected
-        ? 'text-blue-600 bg-blue-50'
-        : 'text-gray-900 hover:bg-gray-50'
+        ? 'text-blue-600 bg-blue-500/15 backdrop-blur-sm'
+        : 'text-gray-900 hover:bg-white/60'
     }`}
   >
     <span>{label}</span>
@@ -263,15 +263,15 @@ export default function HomePage() {
       <FreeNoticeModal />
 
       <div className="max-w-2xl mx-auto relative z-10">
-        <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-sm border-b border-gray-200">
+        <header className="sticky top-0 z-40 glass-header">
           <div className="flex items-center justify-between h-14 px-4">
             <h1 className="text-base font-semibold text-gray-900">
               脸书小助手
             </h1>
 
             <div className="flex items-center gap-2">
-              <div className="flex items-center gap-1.5 px-2 py-1 rounded-md bg-green-50 border border-green-200">
-                <div className="w-1.5 h-1.5 rounded-full bg-green-500" />
+              <div className="flex items-center gap-1.5 px-2 py-1 rounded-md bg-green-500/20 backdrop-blur-sm border border-green-400/30">
+                <div className="w-1.5 h-1.5 rounded-full bg-green-500 shadow-sm shadow-green-500/50" />
                 <span className="text-xs font-medium text-green-700 font-mono">
                   {ipInfo.ip}
                 </span>
@@ -279,7 +279,7 @@ export default function HomePage() {
 
               <button
                 onClick={() => { haptic(15); setShowNavigationMenu(true); }}
-                className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                className="p-2 hover:bg-white/50 rounded-lg transition-colors"
               >
                 <Icon name="menu" className="w-5 h-5 text-gray-600" />
               </button>
